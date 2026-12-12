@@ -1,6 +1,16 @@
 {
   "owner": "peter-evans",
   "repo": "create-issue-from-file",
-  "version": "",
-  "url": "https://github.com/peter-evans/create-issue-from-file"
+  "version": "v6.1.0",
+  "commit_sha": "317443de07254248210a7c9e4ecd6633ed4822fa",
+  "url": "https://github.com/peter-evans/create-issue-from-file",
+  "policy_sha": "374911c4be584df24e6da57af2d990570ef0f859",
+  "test_policy_sha": "843adf9e4b8f85d0c08b27b9d0b09dd094b54702",
+  "test_agent_version": "2",
+  "harden_agent_version": "2",
+  "dist_artifact": {
+    "gcs_uri": "gs://patch-actions-node-artifacts/dist-artifacts/peter-evans/create-issue-from-file/v6.1.0/sha256-b372fb55ddb90802154a49e56c36f1dc65154e794d322d4ad39d7ac36fe496e7.tar.gz",
+    "sha256": "b372fb55ddb90802154a49e56c36f1dc65154e794d322d4ad39d7ac36fe496e7",
+    "size_bytes": 269813
+  }
 }
