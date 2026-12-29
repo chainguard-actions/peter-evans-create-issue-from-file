@@ -1,15 +1,49 @@
-# peter-evans/create-issue-from-file
+# Create Issue From File
+[![CI](https://github.com/peter-evans/create-issue-from-file/workflows/CI/badge.svg)](https://github.com/peter-evans/create-issue-from-file/actions?query=workflow%3ACI)
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-Create%20Issue%20From%20File-blue.svg?colorA=24292e&colorB=0366d6&style=flat&longCache=true&logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAM6wAADOsB5dZE0gAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAERSURBVCiRhZG/SsMxFEZPfsVJ61jbxaF0cRQRcRJ9hlYn30IHN/+9iquDCOIsblIrOjqKgy5aKoJQj4O3EEtbPwhJbr6Te28CmdSKeqzeqr0YbfVIrTBKakvtOl5dtTkK+v4HfA9PEyBFCY9AGVgCBLaBp1jPAyfAJ/AAdIEG0dNAiyP7+K1qIfMdonZic6+WJoBJvQlvuwDqcXadUuqPA1NKAlexbRTAIMvMOCjTbMwl1LtI/6KWJ5Q6rT6Ht1MA58AX8Apcqqt5r2qhrgAXQC3CZ6i1+KMd9TRu3MvA3aH/fFPnBodb6oe6HM8+lYHrGdRXW8M9bMZtPXUji69lmf5Cmamq7quNLFZXD9Rq7v0Bpc1o/tp0fisAAAAASUVORK5CYII=)](https://github.com/marketplace/actions/create-issue-from-file)
 
-An action to create an issue using content from a file
+A GitHub action to create an issue using content from a file.
 
-Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at [https://github.com/peter-evans/create-issue-from-file](https://github.com/peter-evans/create-issue-from-file).
+This is designed to be used in conjunction with other actions that output to a file.
+Especially if that output can be formatted as [GitHub flavoured Markdown](https://docs.github.com/en/github/writing-on-github/basic-writing-and-formatting-syntax).
+This action will create an issue if a file exists at a specified path.
+The content of the issue will be taken from the file as-is.
+If the file does not exist the action exits silently.
 
-## Versions
+## Usage
 
-| Version | Tag | Upstream commit | Hardening report |
-|---------|-----|-----------------|------------------|
-| v6.0.0 | [`v6.0.0`](https://github.com/chainguard-actions/peter-evans-create-issue-from-file/tree/v6.0.0) | [`fca9117`](https://github.com/peter-evans/create-issue-from-file/commit/fca9117c27cdc29c6c4db3b86c48e4115a786710) | [`HARDENING.md`](https://github.com/chainguard-actions/peter-evans-create-issue-from-file/blob/v6.0.0/HARDENING.md) |
-| v6.1.0 | [`v6.1.0`](https://github.com/chainguard-actions/peter-evans-create-issue-from-file/tree/v6.1.0) | [`317443d`](https://github.com/peter-evans/create-issue-from-file/commit/317443de07254248210a7c9e4ecd6633ed4822fa) | [`HARDENING.md`](https://github.com/chainguard-actions/peter-evans-create-issue-from-file/blob/v6.1.0/HARDENING.md) |
+```yml
+      - name: Create Issue From File
+        uses: peter-evans/create-issue-from-file@v6
+        with:
+          title: An example issue
+          content-filepath: ./example-content/output.md
+          labels: |
+            report
+            automated issue
+          type: Bug
+```
+
+### Action inputs
+
+| Name | Description | Default |
+| --- | --- | --- |
+| `token` | `GITHUB_TOKEN` or a `repo` scoped [PAT](https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token) | `GITHUB_TOKEN` |
+| `repository` | The target GitHub repository | Current repository |
+| `issue-number` | The issue number of an existing issue to update | |
+| `title` | (**required**) The title of the issue | |
+| `content-filepath` | The file path to the issue content | |
+| `labels` | A comma or newline-separated list of labels | |
+| `assignees` | A comma or newline-separated list of assignees (GitHub usernames) | |
+| `type` | The name of an [issue type](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/managing-issue-types) to set on the issue. The token needs push access to the repository, otherwise GitHub silently ignores the type and the action logs a warning. When updating an issue, omitting this input leaves the existing type unchanged. | |
+
+### Outputs
+
+- `issue-number` - The number of the created issue
+
+## License
+
+MIT License - see the [LICENSE](LICENSE) file for details
 
 ## Privacy
 
